@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.photonflight.plugin'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // provided at runtime by PhotonCore
+    compileOnly files('../../PhotonCore/build/classes/java/main')
+    compileOnly 'com.google.inject:guice:7.0.0'
+    compileOnly 'com.google.protobuf:protobuf-java:4.36.2'
+
+    // Google AutoService
+    compileOnly 'com.google.auto.service:auto-service-annotations:1.1.1'
+    annotationProcessor 'com.google.auto.service:auto-service:1.1.1'
+}
+
+jar {
+    archiveBaseName = 'example'
+
+    manifest {
+        attributes 'Implementation-Title': 'Example Plugin',
+                   'Implementation-Version': project.version
+    }
+}
